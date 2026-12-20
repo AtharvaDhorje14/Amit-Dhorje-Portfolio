@@ -1,7 +1,7 @@
 /**
- * Amit Dilip Dhorje — Educator Portfolio
- * Interactive enhancements: sticky nav scroll state, mobile drawer,
- * active section scroll-spy, scroll reveal, copy-to-clipboard, and print trigger.
+ * Amit Dilip Dhorje — SPPU F.Y. B.Ed. Digital E-Portfolio
+ * Controls: sticky nav scroll elevation, mobile drawer, scroll-spy,
+ * gallery category filters, full-size photo lightbox, copy-to-clipboard, and print PDF.
  */
 (function () {
   "use strict";
@@ -26,14 +26,10 @@
     }, 2400);
   }
 
-  // Sticky navbar elevation on scroll
+  // Sticky navbar elevation
   function handleScroll() {
     if (!nav) return;
-    if (window.scrollY > 16) {
-      nav.classList.add("is-scrolled");
-    } else {
-      nav.classList.remove("is-scrolled");
-    }
+    nav.classList.toggle("is-scrolled", window.scrollY > 16);
   }
   window.addEventListener("scroll", handleScroll, { passive: true });
   handleScroll();
@@ -53,14 +49,14 @@
     });
   }
 
-  // Print / Save as PDF
+  // Print / Save PDF
   if (printBtn) {
     printBtn.addEventListener("click", function () {
       window.print();
     });
   }
 
-  // Copy contact details to clipboard
+  // Copy contact details
   copyButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
       const text = btn.getAttribute("data-copy");
@@ -76,8 +72,6 @@
           .catch(function () {
             showToast("Unable to copy automatically");
           });
-      } else {
-        showToast("Clipboard unavailable in this browser");
       }
     });
   });
@@ -91,24 +85,19 @@
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute("id");
             navLinks.forEach(function (link) {
-              const isMatch = link.getAttribute("href") === "#" + id;
-              link.classList.toggle("active", isMatch);
+              link.classList.toggle("active", link.getAttribute("href") === "#" + id);
             });
           }
         });
       },
-      {
-        rootMargin: "-25% 0px -60% 0px",
-        threshold: 0,
-      }
+      { rootMargin: "-22% 0px -62% 0px", threshold: 0 }
     );
-
-    sections.forEach(function (section) {
-      spyObserver.observe(section);
+    sections.forEach(function (sec) {
+      spyObserver.observe(sec);
     });
   }
 
-  // Subtle section scroll reveal
+  // Scroll reveal
   const revealElements = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && revealElements.length > 0) {
     const revealObserver = new IntersectionObserver(
@@ -120,12 +109,8 @@
           }
         });
       },
-      {
-        rootMargin: "0px 0px -40px 0px",
-        threshold: 0.05,
-      }
+      { rootMargin: "0px 0px -30px 0px", threshold: 0.04 }
     );
-
     revealElements.forEach(function (el) {
       revealObserver.observe(el);
     });
@@ -134,4 +119,69 @@
       el.classList.add("is-visible");
     });
   }
+
+  // Photo Gallery Category Filter
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  const galleryItems = document.querySelectorAll(".gallery-item");
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const filter = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      galleryItems.forEach(function (item) {
+        const category = item.getAttribute("data-category");
+        const show = filter === "all" || category === filter;
+        item.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+
+  // Lightbox Modal for Photo Gallery
+  const lightbox = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightbox-img");
+  const lightboxTitle = document.getElementById("lightbox-title");
+  const lightboxDesc = document.getElementById("lightbox-desc");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const galleryTriggers = document.querySelectorAll(".gallery-thumb");
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  galleryTriggers.forEach(function (trigger) {
+    trigger.addEventListener("click", function () {
+      if (!lightbox || !lightboxImg) return;
+      const img = trigger.querySelector("img");
+      const title = trigger.getAttribute("data-title") || "";
+      const desc = trigger.getAttribute("data-desc") || "";
+      if (img) {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+      }
+      if (lightboxTitle) lightboxTitle.textContent = title;
+      if (lightboxDesc) lightboxDesc.textContent = desc;
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    });
+  });
+
+  if (lightboxClose) {
+    lightboxClose.addEventListener("click", closeLightbox);
+  }
+
+  if (lightbox) {
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeLightbox();
+  });
 })();

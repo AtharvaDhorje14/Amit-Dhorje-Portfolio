@@ -1,36 +1,42 @@
-# Amit Dilip Dhorje — Educator Portfolio
+# Amit Dilip Dhorje — SPPU F.Y. B.Ed. Digital E-Portfolio (Course BED 108B)
 
-A professional, responsive academic portfolio for **Amit Dilip Dhorje**, F.Y. B.Ed. (Semester I, 2026–2027) at Jai Ganesh College of Education, Pune.
+A professional, responsive academic E-Portfolio for **Amit Dilip Dhorje**, First Year Bachelor of Education (F.Y. B.Ed., Semester I, AY 2026–2027) at **Jai Ganesh College of Education – B.Ed**, Narhe, Pune (Savitribai Phule Pune University — NEP 2020 Aligned).
 
-## Theme & Features
-- **Executive Academic Theme:** Deep Oxford Navy (`#0f1e36`), Burnished Gold (`#b88e3e`), and Crisp Porcelain (`#f8fafc`) palette paired with `Playfair Display` and `Plus Jakarta Sans` typography.
-- **Sticky Navigation & Scroll-Spy:** Fixed glassmorphic navigation bar with active section tracking and mobile drawer menu.
-- **Print / Save as PDF Ready:** Dedicated `@media print` stylesheet with a one-click **Print PDF** button for clean A4 viva-voce submissions.
-- **Interactive Utilities:** One-click copy-to-clipboard for contact details and accessible scroll-reveal transitions.
+## Highlights & Mapped Sections
+- **Executive Metadata & 10-Page Blueprint** (Roll No. 43, APAR ID, Student ID, SPPU Course BED 108B)
+- **Section 1 — Evaluation Key, Rating Matrix (25/25) & Five-Axis Competency Radar (SVG)**
+- **Section 2 — Digital Design, Hierarchical Sitemap (SVG) & Technical/UX Checklist** (`#0F172A` Navy & `#0D9488` Teal)
+- **Section 3 — Welcome Note, Candidate Profile, Personal Philosophy & SMART Career Goals**
+- **Section 4 — Semester I Core Courses (BED 101–104) & Bloom's Taxonomy Alignment**
+- **Section 5 — Practicum Artifacts (BED 105 & 106), 110-Hour Workload Bar Chart & 40-Artifact Donut Chart (SVG)**
+- **Section 6 — Enhancing Professional Capacities (EPC 1 & EPC 2 — Course BED 107)**
+- **Section 7 — Reflective Practice (Gibbs' Cycle), Teach vs. Re-Teach Mastery Chart (3.2 → 4.8) & SWOC Matrix**
+- **Section 8 — Multimedia Evidence Showcase, Master Repository Audit Log (`ART-01` to `ART-07`) & Dedicated Classroom/Campus Photo Gallery Subsection** (with category filters and full-size lightbox)
+- **Section 9 — Viva-Voce Synthesis, 50-Mark Certification Block & Sign-Off Sheet**
 
 ## Project Structure
 ```text
 .
-├── index.html                      # Main semantic HTML5 portfolio page
+├── index.html
 ├── css/
-│   └── styles.css                  # Theme tokens, layout, responsive & print styles
+│   └── styles.css
 ├── js/
-│   └── main.js                     # Scroll-spy, mobile menu, copy & print controls
+│   └── main.js
 ├── assets/
-│   └── amit-dhorje-profile.webp    # Educator profile photograph
-├── .nojekyll                       # Ensures GitHub Pages serves static assets directly
-└── README.md                       # Project documentation
+│   ├── amit-dhorje-profile.webp
+│   └── gallery/
+│       ├── smartboard-active-passive-voice.jpg
+│       ├── smartboard-english-bees-poem.jpg
+│       ├── online-ict-history-sources.jpg
+│       ├── podium-reading-reflection.jpg
+│       ├── wellness-concept-yoga-seminar.jpg
+│       ├── classroom-orientation-session.jpg
+│       ├── campus-sports-cocurricular.jpg
+│       └── classroom-peer-learning.jpg
+├── .nojekyll
+└── README.md
 ```
 
-## Preview Locally
-Open `index.html` in any modern browser. Keep the `css/`, `js/`, and `assets/` folders alongside `index.html`.
-
 ## Publish with GitHub Pages
-1. Push the contents of this folder to the `main` branch of the GitHub repository.
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**.
-4. Select **main** and **/(root)**, then click **Save**.
-5. Wait a moment for your live GitHub Pages URL to appear.
-
-## Content Note
-The portfolio content follows the submitted **BED 108-B (EPC)** Semester I portfolio document. Verify personal/academic details and attach links for lesson plans, worksheets, presentations, and teaching aids in Section 05 (`ART-05`) before final public submission.
+1. Push to the `main` branch of `https://github.com/AtharvaDhorje14/Amit-Dhorje-Portfolio.git`.
+2. In GitHub, open **Settings → Pages → Deploy from a branch → `main` / `/(root)` → Save**.
